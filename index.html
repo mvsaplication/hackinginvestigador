@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+  
+  <!-- SEO and Description -->
+  <meta name="description" content="Vidal - Especialista em Segurança da Informação. Consultoria em cibersegurança, recuperação de contas, investigação digital e proteção de dados.">
+  <meta name="keywords" content="segurança da informação, cibersegurança, recuperação de contas, investigação digital, LGPD, GDPR, pentesting">
+  <meta name="author" content="Vidal - Segurança da Informação">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Vidal - Segurança da Informação">
+  <meta property="og:description" content="Especialista em Segurança da Informação, Recuperação de Contas e Investigação Digital">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  
+  <title>Vidal - Segurança da Informação | Cibersegurança Profissional</title>
+  
+  <!-- External Resources -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUa6J2lOXh4T9UuGdY7WvqJef5nbrV6rkQHnOgEXAMPLEKEY" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-cyan: #00ffff;
+      --secondary-cyan: #00e6e6;
+      --accent-green: #00ff41;
+      --dark-bg: #0a0a0a;
+      --darker-bg: #050505;
+      --card-bg: #111111;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.5);
+      --glow-green: 0 0 20px rgba(0, 255, 65, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Cyber Grid Animation */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, transparent 98%, rgba(0, 255, 255, 0.03) 100%),
+        linear-gradient(180deg, transparent 98%, rgba(0, 255, 255, 0.03) 100%);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: -1;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 70px;
+      background: linear-gradient(180deg, var(--darker-bg) 0%, var(--card-bg) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      border-right: 2px solid var(--primary-cyan);
+      box-shadow: 2px 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    nav a {
+      color: var(--primary-cyan);
+      margin: 25px 0;
+      font-size: 1.8rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      padding: 10px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--accent-green);
+      transform: scale(1.2);
+      box-shadow: var(--glow-green);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover::after {
+      border-color: var(--accent-green);
+      box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.2);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('cyber-background.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 0%, rgba(0, 255, 255, 0.1) 100%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+
+    .banner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--primary-cyan), var(--accent-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: var(--glow-cyan);
+      margin-bottom: 20px;
+      animation: textGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes textGlow {
+      from { filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5)); }
+      to { filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8)); }
+    }
+
+    .banner p {
+      font-size: 1.4rem;
+      margin: 20px 0;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .banner strong {
+      color: var(--primary-cyan);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 20px;
+      margin-left: 70px;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      color: var(--primary-cyan);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 50px;
+      font-weight: 700;
+      text-shadow: var(--glow-cyan);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* Service Boxes */
+    .service-box {
+      background: linear-gradient(135deg, var(--card-bg) 0%, rgba(17, 17, 17, 0.8) 100%);
+      padding: 30px;
+      border-radius: 15px;
+      margin: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .service-box:hover::before {
+      left: 100%;
+    }
+
+    .service-box:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--primary-cyan);
+      box-shadow: var(--glow-cyan), 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .service-box i {
+      font-size: 3.5rem;
+      color: var(--primary-cyan);
+      margin-bottom: 15px;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .service-box:hover i {
+      color: var(--accent-green);
+      transform: scale(1.1);
+      filter: drop-shadow(var(--glow-green));
+    }
+
+    .service-box h4 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .service-box p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(45deg, var(--primary-cyan), var(--secondary-cyan));
+      border: none;
+      padding: 12px 30px;
+      font-family: 'Orbitron', monospace;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(45deg, var(--accent-green), var(--primary-cyan));
+      transform: translateY(-2px);
+      box-shadow: var(--glow-green);
+    }
+
+    /* Forms */
+    form {
+      background: linear-gradient(135deg, var(--card-bg) 0%, rgba(17, 17, 17, 0.9) 100%);
+      padding: 40px;
+      border-radius: 15px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: var(--glow-cyan);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-label {
+      color: var(--primary-cyan);
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .form-control, select {
+      background-color: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus, select:focus {
+      background-color: rgba(0, 0, 0, 0.7);
+      border-color: var(--primary-cyan);
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--darker-bg) 0%, var(--card-bg) 100%);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+      margin-left: 70px;
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    footer em {
+      color: var(--primary-cyan);
+      font-style: italic;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      width: 65px;
+      height: 65px;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #25d366, #128c7e);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      z-index: 1000;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(37, 211, 102, 0.8);
+      color: #fff;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(0, 255, 255, 0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .contact-info strong {
+      color: var(--primary-cyan);
+      font-family: 'Orbitron', monospace;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      
+      header, section, footer {
+        margin-left: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      
+      .banner h1 {
+        font-size: 2.5rem;
+      }
+      
+      .banner p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .service-box {
+        margin: 15px 0;
+      }
+      
+      form {
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .banner h1 {
+        font-size: 2rem;
+      }
+      
+      .service-box i {
+        font-size: 2.5rem;
+      }
+      
+      .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    /* Loading Animation */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--darker-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cyber-loader {
+      width: 60px;
+      height: 60px;
+      border: 3px solid rgba(0, 255, 255, 0.3);
+      border-top: 3px solid var(--primary-cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="cyber-loader"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#servicos" title="Serviços" aria-label="Ir para seção de serviços">
+      <i class='bx bx-grid-alt'></i>
+    </a>
+    <a href="#contato" title="Contato" aria-label="Ir para seção de contato">
+      <i class='bx bx-envelope'></i>
+    </a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="banner container">
+      <h1>SEGURANÇA DIGITAL AVANÇADA</h1>
+      <p><strong>@Vidal</strong> - Especialista em Cibersegurança e Proteção de Dados</p>
+      <p>Protegendo sua presença digital com tecnologia de ponta e expertise profissional</p>
+      <a href="#contato" class="btn btn-primary mt-4">INICIAR CONSULTORIA</a>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section class="container py-5" id="servicos">
+    <h2 class="section-title">SERVIÇOS ESPECIALIZADOS</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-6">
+        <div class="service-box">
+          <i class='bx bx-lock-alt'></i>
+          <h4>Recuperação de Contas</h4>
+          <p>Recuperação profissional de contas comprometidas em Instagram, Facebook, Gmail, WhatsApp e outras plataformas digitais.</p>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-6">
+        <div class="service-box">
+          <i class='bx bx-search-alt-2'></i>
+          <h4>Investigação Digital</h4>
+          <p>OSINT avançado, rastreamento digital, identificação de perfis falsos, análise de IPs suspeitos e investigação forense.</p>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-6">
+        <div class="service-box">
+          <i class='bx bx-desktop'></i>
+          <h4>Segurança de Sistemas</h4>
+          <p>Hardening de sistemas, remoção de malware, otimização de segurança, backup seguro e implementação de antivírus corporativo.</p>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-6">
+        <div class="service-box">
+          <i class='bx bx-shield-quarter'></i>
+          <h4>Consultoria Cibernética</h4>
+          <p>Pentesting, auditoria de segurança, conformidade LGPD/GDPR, resposta a incidentes e estratégias de proteção digital.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="container py-5" id="contato">
+    <h2 class="section-title">CONTATO SEGURO</h2>
+    
+    <div class="contact-info">
+      <p><strong>WhatsApp:</strong> +55 37 99141-0044 / +55 61 99320-6595</p>
+      <p><strong>Email Criptografado:</strong> hackerinvestigadorid@proton.me</p>
+      <p><em>Todas as comunicações são tratadas com máxima confidencialidade</em></p>
+    </div>
+
+    <form action="https://formsubmit.co/hackerinvestigadorid@proton.me" method="POST">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://whitehat.co/agradecimento">
+      <input type="hidden" name="_subject" value="Nova Solicitação de Consultoria - Vidal CyberSec">
+      
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome Completo</label>
+        <input type="text" class="form-control" name="nome" id="nome" required minlength="2" maxlength="100">
+      </div>
+      
+      <div class="mb-3">
+        <label for="telefone" class="form-label">WhatsApp</label>
+        <input type="tel" class="form-control" name="telefone" id="telefone" required pattern="[0-9+\-\s()]+">
+      </div>
+      
+      <div class="mb-3">
+        <label for="servico" class="form-label">Serviço Desejado</label>
+        <select class="form-control" name="servico" id="servico" required>
+          <option value="">Selecione um serviço</option>
+          <option value="Recuperação de Conta">Recuperação de Conta</option>
+          <option value="Investigação Digital">Investigação Digital</option>
+          <option value="Segurança de Sistemas">Segurança de Sistemas</option>
+          <option value="Consultoria em Cibersegurança">Consultoria em Cibersegurança</option>
+          <option value="Auditoria de Segurança">Auditoria de Segurança</option>
+          <option value="Resposta a Incidentes">Resposta a Incidentes</option>
+        </select>
+      </div>
+      
+      <div class="mb-3">
+        <label for="mensagem" class="form-label">Descrição do Caso</label>
+        <textarea class="form-control" name="mensagem" id="mensagem" rows="4" placeholder="Descreva brevemente sua situação (informações sensíveis serão tratadas via canal seguro)"></textarea>
+      </div>
+      
+      <button type="submit" class="btn btn-primary w-100">ENVIAR SOLICITAÇÃO SEGURA</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 @Vidal - Todos os direitos reservados. Especialista certificado em Segurança da Informação.</p>
+    <p><em>"A segurança não é um produto, mas um processo contínuo de proteção e vigilância."</em></p>
+    <p>Seu caso é tratado com total sigilo profissional e ética hacker.</p>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5537991410044" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contato via WhatsApp">
+    <i class='bx bxl-whatsapp'></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js" integrity="sha384-EXAMPLE" crossorigin="anonymous"></script>
+  <script>
+    // Remove loading overlay
+    window.addEventListener('load', function() {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      setTimeout(() => {
+        loadingOverlay.classList.add('hidden');
+      }, 1000);
+    });
+
+    // Initialize ScrollReveal with security considerations
+    if (typeof ScrollReveal !== 'undefined') {
+      const sr = ScrollReveal({
+        origin: 'bottom',
+        distance: '60px',
+        duration: 1000,
+        delay: 200,
+        reset: false
+      });
+
+      sr.reveal('.banner', { origin: 'top', delay: 300 });
+      sr.reveal('.service-box', { interval: 200 });
+      sr.reveal('form', { origin: 'right', delay: 400 });
+      sr.reveal('.contact-info', { origin: 'left', delay: 300 });
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Form validation enhancement
+    const form = document.querySelector('form');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        const nome = document.getElementById('nome').value.trim();
+        const telefone = document.getElementById('telefone').value.trim();
+        const servico = document.getElementById('servico').value;
+
+        if (!nome || nome.length < 2) {
+          e.preventDefault();
+          alert('Por favor, insira um nome válido.');
+          return;
+        }
+
+        if (!telefone || telefone.length < 10) {
+          e.preventDefault();
+          alert('Por favor, insira um número de telefone válido.');
+          return;
+        }
+
+        if (!servico) {
+          e.preventDefault();
+          alert('Por favor, selecione um serviço.');
+          return;
+        }
+      });
+    }
+
+    // Security: Disable some developer tools shortcuts (basic protection)
+    document.addEventListener('keydown', function(e) {
+      // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+      if (e.key === 'F12' || 
+          (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) ||
+          (e.ctrlKey && e.key === 'u')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // Disable right-click context menu
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      return false;
+    });
+
+    // Basic protection against text selection
+    document.addEventListener('selectstart', function(e) {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // Console warning
+    console.warn('%c⚠️ AVISO DE SEGURANÇA', 'color: #ff0000; font-size: 20px; font-weight: bold;');
+    console.warn('%cEste é um console do navegador destinado a desenvolvedores. Se alguém disse para você colar algo aqui, é provável que seja uma tentativa de golpe que pode comprometer sua conta ou dados pessoais.', 'color: #ff6600; font-size: 14px;');
+    console.warn('%cNão cole ou execute código desconhecido aqui, a menos que você saiba exatamente o que está fazendo.', 'color: #ff6600; font-size: 14px;');
+  </script>
+</body>
+</html>
+
